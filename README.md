@@ -12,6 +12,8 @@
 兩個版本功能完全一樣，只差介面語言。所有版本列表在 [Releases](https://github.com/bigshop127/Fruit-Assist-bot/releases)。<br>
 Both versions are identical apart from the interface language. All versions: [Releases](https://github.com/bigshop127/Fruit-Assist-bot/releases).
 
+> ⚠️ **目前只在 BlueStacks 5 上測試過。 / Only tested on BlueStacks 5 so far.**
+
 ---
 
 ## 中文
@@ -29,7 +31,7 @@ Both versions are identical apart from the interface language. All versions: [Re
 - **魚符計算**：現在盤面＋手上魚符，理論上最高能合到幾號、下一階還差幾個魚符
 
 ### ⚠️ 遊戲要開在電腦的 Android 模擬器裡
-遊戲必須開在**同一台電腦**的 Android 模擬器（例如 BlueStacks、雷電模擬器 LDPlayer、MuMu 模擬器）。
+遊戲必須開在**同一台電腦**的 Android 模擬器。**目前只在 BlueStacks 5 上測試過**；雷電模擬器 LDPlayer、MuMu 等其他模擬器沒有測試。
 **在手機上直接玩的話，輔助器看不到畫面。**
 
 ### 需要什麼
@@ -98,9 +100,14 @@ Both versions are identical apart from the interface language. All versions: [Re
 ### 背景模式（不搶滑鼠，可以同時打別的遊戲）
 輔助器直接透過模擬器的 adb 讀畫面、送滑動，完全不碰你的滑鼠鍵盤，模擬器被別的視窗蓋住也沒關係。
 
-1. **在模擬器打開 ADB**
-   - BlueStacks：設定 → 進階 → 打開「Android 偵錯（ADB）」，記下下面顯示的位址（例如 `127.0.0.1:5555`；多開的第二個實例常是 `127.0.0.1:5565`）。改完重開模擬器。
-   - 雷電、MuMu 也有類似的「ADB 偵錯」選項。
+1. **在 BlueStacks 打開 ADB（只要做一次）**
+   1. 打開 BlueStacks，點右側工具列的**齒輪「設定」**。
+   2. 左邊選 **「進階」**。
+   3. 打開 **「Android 偵錯橋（ADB）」** 開關，記下下面顯示的位址（例如 `127.0.0.1:5555`）。
+   4. 按 **「儲存變更」**，照提示重新啟動 BlueStacks。
+   5. 用多開管理器開好幾個 BlueStacks 時，每個實例都有自己的位址（`5555`、`5565`…），**要玩的那個實例**要各自打開。
+
+   雷電、MuMu 也有類似的「ADB 偵錯」選項，但沒有測試過；有些模擬器縮到最小時會暫停畫面，背景模式就看不到東西。
 2. **到輔助器的 ⚙ 設定**（在「詳細」裡）
    - 「自動操控」區的「操控方式」選「背景滑動（模擬器 adb，不搶滑鼠）」，「模擬器 adb 位址」填剛剛的位址。
    - 「畫面來源」區的「來源」選「adb（手機或模擬器，可完全背景）」，「adb 序號」填同一個位址。
@@ -109,7 +116,7 @@ Both versions are identical apart from the interface language. All versions: [Re
 4. 按「▶ 開始自動玩」，再按 `F9` 藏起視窗，就可以去做別的事了。模擬器要一直開著（被蓋住、放背後都沒關係）。
 
 小提醒：
-- 不用另外裝 adb——輔助器會自動找 BlueStacks／雷電／MuMu 附的 adb（電腦上有 Android SDK Platform-Tools 的話優先用它）。
+- 不用另外裝 adb——輔助器會自動找 BlueStacks 附的 `HD-Adb.exe`（雷電／MuMu 附的 adb 也會找；電腦上有 Android SDK Platform-Tools 的話優先用它）。
 - **多開模擬器（例如 BlueStacks「1」「2」輪流玩）不用改設定**：填的那台沒開時，會自動改用開著的那台；兩台都開著時，會用畫面上真的有水果盤面的那一台。兩台解析度不同也沒關係，校準範圍會照比例換算。
 - 背景模式每看一次畫面約 0.25 秒，每一步比一般模式稍慢。
 - 也可以只把「操控方式」改成背景滑動、畫面來源維持螢幕擷取：一樣不搶滑鼠、每步比較快，但模擬器盤面要露在螢幕上不能被擋住。
@@ -150,7 +157,7 @@ even in the background while you use the PC for something else, including anothe
 - **Fish token calculator**: the highest fruit the current board plus your tokens can theoretically reach, and how many tokens the next step needs
 
 ### ⚠️ The game must run in an Android emulator on your PC
-Run the game in an Android emulator **on the same computer** (e.g. BlueStacks, LDPlayer, MuMu Player).
+Run the game in an Android emulator **on the same computer**. **Only tested on BlueStacks 5 so far**; LDPlayer, MuMu Player and others are untested.
 **If you play on your phone, the assistant cannot see the game.**
 
 ### Requirements
@@ -217,10 +224,14 @@ Fruit numbers: 1 apple · 2 orange · 3 banana · 4 watermelon · 5 grape · 6 l
 The assistant reads the screen and swipes through the emulator's adb, never touching your mouse or keyboard,
 and it doesn't matter if the emulator is covered by other windows.
 
-1. **Enable ADB in the emulator**
-   - BlueStacks: Settings → Advanced → turn on "Android Debug Bridge (ADB)" and note the address shown
-     (e.g. `127.0.0.1:5555`; a second instance is often `127.0.0.1:5565`). Restart the emulator.
-   - LDPlayer and MuMu have a similar "ADB debugging" option.
+1. **Enable ADB in BlueStacks (once)**
+   1. Open BlueStacks and click the **gear icon (Settings)** on the right-hand toolbar.
+   2. Choose **Advanced** on the left.
+   3. Turn on **Android Debug Bridge (ADB)** and note the address shown below it (e.g. `127.0.0.1:5555`).
+   4. Click **Save changes** and restart BlueStacks when asked.
+   5. If you run several BlueStacks instances (Multi-Instance Manager), each has its own address (`5555`, `5565`, …). Turn ADB on in **the instance you play in**.
+
+   LDPlayer and MuMu have a similar "ADB debugging" option but are untested; some emulators pause rendering when minimised, which breaks background mode.
 2. **In the assistant's ⚙ Settings** (under Details)
    - Auto-play section → `Input method`: `Background swipe (emulator adb…)`; `Emulator adb address`: the address above.
    - Screen source section → `Source`: `adb (phone or emulator…)`; `adb serial`: the same address.
@@ -229,7 +240,7 @@ and it doesn't matter if the emulator is covered by other windows.
 4. Click `▶ Start auto-play`, press `F9` to hide the window, and go do something else. Keep the emulator running (covered or in the background is fine).
 
 Notes:
-- No separate adb install needed — the assistant finds the adb bundled with BlueStacks / LDPlayer / MuMu
+- No separate adb install needed — the assistant finds BlueStacks' bundled `HD-Adb.exe` (and the adb bundled with LDPlayer / MuMu)
   (Android SDK Platform-Tools is preferred if installed).
 - **Multiple emulator instances (e.g. BlueStacks "1" and "2") need no settings changes**: if the address you entered isn't running, it uses the one that is; if both are running, it uses the one actually showing the fruit board. Different resolutions are fine — the calibration is scaled automatically.
 - In background mode each screen read takes about 0.25 s, so every move is a little slower.
