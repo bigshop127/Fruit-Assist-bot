@@ -131,6 +131,13 @@ Both versions are identical apart from the interface language. All versions: [Re
 換算方式：1 個魚符＝長出 1 顆 1 號；兩個 1 合一個 2、四個 1 合一個 3……n 號＝2^(n−1) 顆 1 號。
 這是每一顆都完美合進去的上限，實際玩會低一點。
 
+### 更新
+按面板「詳細」裡的 **「檢查更新」**：有新版會列出更新內容，按「是」就自動下載、安裝並重新開啟。你的設定（`config.json`）、學好的水果樣板（`templates.json`）和紀錄都會保留；被換掉的舊檔會先備份到 `backup\` 資料夾。輔助器執行中不能更新，要先停止。
+- 用 `git clone` 下載的：用 git 更新到 GitHub 最新版（本機改過程式檔就不會自動更新，會告訴你原因）
+- 用 **Download ZIP** 下載的：GitHub 上版本號比較新時，下載最新的原始碼蓋過去
+- **免安裝版（exe）**：有新的 Release 時，下載同語言的 zip 換上新版（v1.3.0 以後的 exe 才有這個按鈕；更早的要先手動下載一次）
+- 需要網路連到 GitHub。
+
 ### 注意事項
 - 一般模式（螢幕擷取）時，輔助器視窗**不要蓋在盤面上**，把它拖到模擬器旁邊。
 - 模擬器視窗**開大一點**比較好認（盤面太小時，水果上的號碼小到讀不出來，新水果就得手動標）。
@@ -256,6 +263,13 @@ Click `Fish`, type how many tokens you have, and it uses the board it's currentl
 
 How it counts: 1 token = one new #1 fruit; two #1 make a #2, four make a #3 … a #n is worth 2^(n−1) #1 fruits.
 This is a perfect-merge upper bound — real play ends a little lower.
+
+### Updating
+Press **“Check for updates”** under “Details” on the panel. If there is a new version it shows what's new; answer Yes and it downloads, installs and restarts by itself. Your settings (`config.json`), learned fruit templates (`templates.json`) and logs are kept; any file it replaces is backed up to `backup\` first. Stop the assistant before updating.
+- Downloaded with `git clone`: updates with git to the latest GitHub version (if you changed program files it won't, and tells you why)
+- Downloaded with **Download ZIP**: when GitHub has a newer version number, it downloads the latest source over it
+- **No-install version (exe)**: when there is a new Release, it downloads the zip in the same language (exe builds from v1.3.0 on have the button; older ones need one manual download)
+- Needs an internet connection to GitHub.
 
 ### Tips
 - In the normal (screen capture) mode, **don't let the assistant window cover the board** — put it beside the emulator.

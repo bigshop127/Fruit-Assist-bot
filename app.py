@@ -31,6 +31,7 @@ if getattr(sys, "frozen", False):
     APP_DIR = os.path.dirname(os.path.abspath(sys.executable))
 else:
     APP_DIR = os.path.dirname(os.path.abspath(__file__))
+VERSION = "1.3.0"
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
 TEMPLATES_PATH = os.path.join(APP_DIR, "templates.json")
 # 自動玩每次停下／自己接回去都記一行，事後才查得到「剛剛為什麼停」
@@ -66,6 +67,8 @@ import control as C  # noqa: E402
 import fishcalc as F  # noqa: E402
 import solver as S  # noqa: E402
 import vision as V  # noqa: E402
+import i18n  # noqa: E402
+import updater  # noqa: E402
 from i18n import tr  # noqa: E402
 
 
@@ -1512,7 +1515,7 @@ class AssistApp(tk.Tk):
             self.cfg.compact = False
         self._flash_until = 0.0
 
-        self.title(tr("水果 2048 輔助器"))
+        self.title(tr("水果 2048 輔助器") + f" v{VERSION}")
         self.configure(bg=BG)
         self.attributes("-topmost", True)
         self.attributes("-alpha", self.cfg.opacity)
@@ -1638,6 +1641,16 @@ class AssistApp(tk.Tk):
                   **btn_style(small=True)).pack(side="left", padx=2)
         tk.Button(bar, text="⚙", command=lambda: SettingsDialog(self),
                   **btn_style(small=True)).pack(side="left", padx=2)
+        self.update_btn = tk.Button(bar, text=tr("檢查更新"), command=lambda: self.updater.start(),
+                                    **btn_style(small=True))
+        self.update_btn.pack(side="left", padx=2)
+        self.updater = updater.UpdateUI(
+            self, updater.Config(repo="bigshop127/Fruit-Assist-bot", version=VERSION,
+                                 program_dir=updater.program_dir(__file__), lang=lambda: i18n.LANG,
+                                 keep=("config.json", "templates.json")),
+            is_busy=lambda: self.engine.autoplay, quit_app=self._on_close, log=self.flash,
+            button=self.update_btn, label=lambda: tr("檢查更新"))
+        updater.cleanup_old(updater.program_dir(__file__))
 
         self.footer = tk.Label(self.detail, text="", bg=BG, fg="#5c626b", font=("Consolas", 7),
                                anchor="w")

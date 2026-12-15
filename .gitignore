@@ -5,3 +5,4 @@ templates.json
 dist/
 _build_lang.py
 autoplay_log.txt
+backup/

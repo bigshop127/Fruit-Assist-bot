@@ -60,6 +60,7 @@ def tr(text: str, **kw) -> str:
 EN: Dict[str, str] = {
     # ---- 主視窗
     "水果 2048 輔助器": "Fruit 2048 Assistant",
+    "檢查更新": "Check for updates",
     "等待中": "Waiting",
     "四個方向評分": "Move scores",
     "▶ 開始自動玩": "▶ Start auto-play",
