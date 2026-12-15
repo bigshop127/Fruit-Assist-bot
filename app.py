@@ -31,7 +31,7 @@ if getattr(sys, "frozen", False):
     APP_DIR = os.path.dirname(os.path.abspath(sys.executable))
 else:
     APP_DIR = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
 TEMPLATES_PATH = os.path.join(APP_DIR, "templates.json")
 # 自動玩每次停下／自己接回去都記一行，事後才查得到「剛剛為什麼停」
