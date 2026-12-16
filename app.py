@@ -31,7 +31,7 @@ if getattr(sys, "frozen", False):
     APP_DIR = os.path.dirname(os.path.abspath(sys.executable))
 else:
     APP_DIR = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.3.1"
+VERSION = "1.4.0"
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
 TEMPLATES_PATH = os.path.join(APP_DIR, "templates.json")
 # 自動玩每次停下／自己接回去都記一行，事後才查得到「剛剛為什麼停」
@@ -1349,7 +1349,11 @@ class SettingsDialog(tk.Toplevel):
                          METHOD_LABELS, cfg.autoplay_method,
                          tr("背景滑動要先在模擬器設定開 ADB；鍵盤要模擬器有設按鍵對應"))
         self._text_row(right, tr("模擬器 adb 位址"), "emu_adb_serial", cfg.emu_adb_serial,
-                       tr("BlueStacks 設定→進階→ADB 那裡寫的，例如 127.0.0.1:5565"))
+                       tr("BlueStacks 設定→進階→ADB 那裡寫的，例如 127.0.0.1:5565；雷電是 127.0.0.2:5555"))
+        adb_line = tk.Frame(right.inner, bg=BG)  # type: ignore[attr-defined]
+        adb_line.pack(anchor="w", fill="x", pady=(4, 0))
+        tk.Button(adb_line, text=tr("開啟 ADB（BlueStacks／雷電）"), command=self._enable_adb,
+                  bg=BG_PANEL, fg=FG, relief="flat", font=(UI_FONT, 9)).pack(side="left")
         self._choice_row(right, tr("緊急停止鍵"), "panic_key",
                          {k: k for k in C.PANIC_KEYS}, cfg.panic_key,
                          tr("按下去就立刻停手，不用切視窗"))
@@ -1438,6 +1442,35 @@ class SettingsDialog(tk.Toplevel):
                  highlightcolor=ACCENT).pack(side="left")
         tk.Label(parent, text=hint, bg=BG, fg=FG_DIM, font=(UI_FONT, 8),
                  anchor="w", justify="left", wraplength=HINT_WRAP).pack(anchor="w")
+
+    def _enable_adb(self) -> None:
+        """一鍵打開模擬器（BlueStacks／雷電）的 ADB：關模擬器 → 改設定檔（先備份）→ 重開。"""
+        import emulators
+        serial = self.vars["emu_adb_serial"].get().strip()
+        emu = emulators.pick(serial)
+        on = emulators.adb_enabled(emu)
+        title = tr("開啟 ADB（BlueStacks／雷電）")
+        if emu is None or on is None:
+            messagebox.showinfo(title, emulators.adb_status_text(emu) + "\n\n"
+                                + emulators.manual_hint(emu.kind if emu else None), parent=self)
+            return
+        self.vars["emu_adb_serial"].set(emu.serial)            # 存檔後背景滑動就連這一台
+        if on:
+            messagebox.showinfo(title, emulators.adb_status_text(emu), parent=self)
+            return
+        if emulators.needs_close(emu) and not messagebox.askyesno(title, emulators.close_warning(emu), parent=self):
+            return
+        logs: List[str] = []
+
+        def job() -> None:
+            try:
+                ok = emulators.enable_adb(emu, log=logs.append)
+            except Exception as e:  # noqa: BLE001
+                logs.append(str(e))
+                ok = False
+            self.after(0, lambda: messagebox.showinfo(title, "\n".join(logs) if ok else "\n".join(logs) + "\n\n"
+                                                      + emulators.manual_hint(emu.kind), parent=self))
+        threading.Thread(target=job, daemon=True).start()
 
     def _clear_templates(self) -> None:
         if not messagebox.askyesno(

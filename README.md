@@ -12,7 +12,7 @@
 兩個版本功能完全一樣，只差介面語言。所有版本列表在 [Releases](https://github.com/bigshop127/Fruit-Assist-bot/releases)。<br>
 Both versions are identical apart from the interface language. All versions: [Releases](https://github.com/bigshop127/Fruit-Assist-bot/releases).
 
-> ⚠️ **目前只在 BlueStacks 5 上測試過。 / Only tested on BlueStacks 5 so far.**
+> ⚠️ **在 BlueStacks 5 上測試過；雷電模擬器（LDPlayer 14）測過連線與截圖。 / Tested on BlueStacks 5; LDPlayer 14 tested for connection and screenshots.**
 
 ---
 
@@ -31,7 +31,7 @@ Both versions are identical apart from the interface language. All versions: [Re
 - **魚符計算**：現在盤面＋手上魚符，理論上最高能合到幾號、下一階還差幾個魚符
 
 ### ⚠️ 遊戲要開在電腦的 Android 模擬器裡
-遊戲必須開在**同一台電腦**的 Android 模擬器。**目前只在 BlueStacks 5 上測試過**；雷電模擬器 LDPlayer、MuMu 等其他模擬器沒有測試。
+遊戲必須開在**同一台電腦**的 Android 模擬器。**在 BlueStacks 5 上測試過；雷電模擬器（LDPlayer 9／14）也支援背景模式**（見「背景模式」）；MuMu 等其他模擬器沒有測試。
 **在手機上直接玩的話，輔助器看不到畫面。**
 
 ### 需要什麼
@@ -107,7 +107,8 @@ Both versions are identical apart from the interface language. All versions: [Re
    4. 按 **「儲存變更」**，照提示重新啟動 BlueStacks。
    5. 用多開管理器開好幾個 BlueStacks 時，每個實例都有自己的位址（`5555`、`5565`…），**要玩的那個實例**要各自打開。
 
-   雷電、MuMu 也有類似的「ADB 偵錯」選項，但沒有測試過；有些模擬器縮到最小時會暫停畫面，背景模式就看不到東西。
+   也可以按 ⚙ 設定裡的 **「開啟 ADB（BlueStacks／雷電）」**，輔助器會幫你改好設定並重開模擬器（**模擬器裡正在玩的東西會被關掉**，改之前自動備份）。
+   用雷電的話見下面「用雷電模擬器」；MuMu 也有類似的「ADB 偵錯」選項，但沒有測試過；有些模擬器縮到最小時會暫停畫面，背景模式就看不到東西。
 2. **到輔助器的 ⚙ 設定**（在「詳細」裡）
    - 「自動操控」區的「操控方式」選「背景滑動（模擬器 adb，不搶滑鼠）」，「模擬器 adb 位址」填剛剛的位址。
    - 「畫面來源」區的「來源」選「adb（手機或模擬器，可完全背景）」，「adb 序號」填同一個位址。
@@ -121,6 +122,14 @@ Both versions are identical apart from the interface language. All versions: [Re
 - 背景模式每看一次畫面約 0.25 秒，每一步比一般模式稍慢。
 - 也可以只把「操控方式」改成背景滑動、畫面來源維持螢幕擷取：一樣不搶滑鼠、每步比較快，但模擬器盤面要露在螢幕上不能被擋住。
 - 同時打別的遊戲覺得掉幀，可以在 ⚙ 把「思考時間」調低（例如 0.15）。
+
+#### 用雷電模擬器（LDPlayer 9／14）
+雷電也可以用，ADB 的開法跟 BlueStacks 不一樣，二選一：
+- **按面板的「開啟 ADB」**（⚙ 設定裡「開啟 ADB（BlueStacks／雷電）」；「模擬器 adb 位址」填 `127.0.0.2:5555`，或 BlueStacks 沒開時直接按）：輔助器會關掉那台雷電 → 把 `vms\config\leidian<編號>.config` 裡的 `basicSettings.adbDebug` 改成 `1`（改之前自動備份成 `.bak-時間`）→ 重新開啟。**那台雷電裡正在玩的東西會被關掉**，其他雷電多開不受影響。
+- **自己開**：雷電右邊工具列 **⚙ 設定 → 其他設定 → ADB 調試**，選 **「開啟本地連接」** → 儲存 → 重開雷電。
+
+位址：第 1 台是 **`127.0.0.2:5555`**（多開的第 2 台 `127.0.0.2:5557`、第 3 台 `5559`…）。故意用 `127.0.0.2`，是為了跟 BlueStacks「1」的 `127.0.0.1:5555` 錯開——兩個模擬器同時開也不會連錯台；只開雷電時，預設的 `127.0.0.1:5555` 也連得到它。解析度用 16:9（1280×720 或 1600×900）。沒裝 Platform-Tools／BlueStacks 也不用另外裝 adb，會用雷電附的 `adb.exe`。
+> 雷電 14 上已實測：打開 ADB、連線、截圖、觸控格式。雷電打開「本地連接」後 ADB 埠會開在整台電腦上，在公共 Wi-Fi 等不信任的網路上，用完可以把 ADB 調試關掉。
 
 ### 魚符計算
 按「魚符」，填上遊戲裡的魚符數，會用目前讀到的盤面算出：
@@ -164,7 +173,7 @@ even in the background while you use the PC for something else, including anothe
 - **Fish token calculator**: the highest fruit the current board plus your tokens can theoretically reach, and how many tokens the next step needs
 
 ### ⚠️ The game must run in an Android emulator on your PC
-Run the game in an Android emulator **on the same computer**. **Only tested on BlueStacks 5 so far**; LDPlayer, MuMu Player and others are untested.
+Run the game in an Android emulator **on the same computer**. **Tested on BlueStacks 5; LDPlayer (9 / 14) works with background mode too** (see “Background mode”); MuMu Player and others are untested.
 **If you play on your phone, the assistant cannot see the game.**
 
 ### Requirements
@@ -238,7 +247,8 @@ and it doesn't matter if the emulator is covered by other windows.
    4. Click **Save changes** and restart BlueStacks when asked.
    5. If you run several BlueStacks instances (Multi-Instance Manager), each has its own address (`5555`, `5565`, …). Turn ADB on in **the instance you play in**.
 
-   LDPlayer and MuMu have a similar "ADB debugging" option but are untested; some emulators pause rendering when minimised, which breaks background mode.
+   You can also press **“Turn on ADB (BlueStacks/LDPlayer)”** in ⚙ Settings: the assistant changes the setting and restarts the emulator (**whatever is running in it will be closed**; settings are backed up first).
+   For LDPlayer see “Using LDPlayer” below; MuMu has a similar "ADB debugging" option but is untested; some emulators pause rendering when minimised, which breaks background mode.
 2. **In the assistant's ⚙ Settings** (under Details)
    - Auto-play section → `Input method`: `Background swipe (emulator adb…)`; `Emulator adb address`: the address above.
    - Screen source section → `Source`: `adb (phone or emulator…)`; `adb serial`: the same address.
@@ -255,6 +265,14 @@ Notes:
   but the emulator's board must stay visible on screen.
 - If another game drops frames meanwhile, lower `Thinking time` in ⚙ (e.g. 0.15).
 
+
+#### Using LDPlayer (LDPlayer 9 / 14)
+LDPlayer works too. Its ADB switch is different from BlueStacks'; pick one:
+- **Press “Turn on ADB” on the panel** (“Turn on ADB (BlueStacks/LDPlayer)” in ⚙ Settings; set “Emulator adb address” to `127.0.0.2:5555`, or just press it with BlueStacks closed): the app closes that LDPlayer instance → sets `basicSettings.adbDebug` to `1` in `vms\config\leidian<number>.config` (backed up first as `.bak-<time>`) → starts it again. **Whatever is running in that instance will be closed**; other LDPlayer instances are not touched.
+- **Do it yourself**: LDPlayer right toolbar **⚙ Settings → Other settings → ADB debugging**, choose **“Open local connection”** → save → restart LDPlayer.
+
+Address: the first instance is **`127.0.0.2:5555`** (second `127.0.0.2:5557`, third `5559`, …). `127.0.0.2` is used on purpose so it never collides with BlueStacks “1” at `127.0.0.1:5555` – both emulators can run at the same time; with only LDPlayer running, the default `127.0.0.1:5555` reaches it too. Use a 16:9 resolution (1280×720 or 1600×900). No separate adb install needed: without Platform-Tools/BlueStacks it uses LDPlayer's own `adb.exe`.
+> Tested on LDPlayer 14: turning ADB on, connecting, screenshots and the touch format. With “local connection” on, LDPlayer opens its ADB port on the whole PC; on untrusted networks (public Wi-Fi) you can turn ADB debugging off when you're done.
 ### Fish token calculator
 Click `Fish`, type how many tokens you have, and it uses the board it's currently reading to show:
 - what the board is worth in #1 fruits, and the total with your tokens

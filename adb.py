@@ -58,6 +58,11 @@ def find_adb() -> str:
             os.path.join(root, "Netease", "MuMu Player 12", "shell", "adb.exe"),
         ]
     candidates += [r"C:\LDPlayer\LDPlayer9\adb.exe", r"C:\LDPlayer\LDPlayer4.0\adb.exe"]
+    try:
+        import ldplayer
+        candidates += ldplayer.adb_paths()     # 雷電裝在哪都找得到（看註冊表）
+    except Exception:  # noqa: BLE001
+        pass
     for c in candidates:
         if c and "%" not in c and os.path.exists(c):
             return c
@@ -151,8 +156,9 @@ def ensure_connected(adb_path: str, serial: Optional[str]) -> None:
         _run(adb_path, "connect", serial, timeout=8.0)
 
 
-# 常見模擬器的 adb 埠：BlueStacks 多開每個實例 +10（5555、5565…）、MuMu 7555／16384、夜神 62001
-_COMMON_EMU_PORTS = (5555, 5565, 5575, 5585, 5595, 7555, 16384, 16416, 62001, 62025)
+# 常見模擬器的 adb 埠：BlueStacks 多開每個實例 +10（5555、5565…）、雷電多開 5557／5559…、MuMu 7555／16384、夜神 62001
+# 雷電的位址是 127.0.0.2:埠（跟 BlueStacks 同時開也不會撞到，見 ldplayer.py）
+_COMMON_EMU_PORTS = (5555, 5565, 5575, 5585, 5595, 5557, 5559, 5561, 7555, 16384, 16416, 62001, 62025)
 _BLUESTACKS_CONF = os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"),
                                 "BlueStacks_nxt", "bluestacks.conf")
 _PORT_LINE = re.compile(r'^bst\.instance\.[^.]+\.status\.adb_port="(\d+)"', re.M)
@@ -215,9 +221,20 @@ def resolve_network_serial(adb_path: str, serial: str) -> str:
     return alive[0]
 
 
+def emulator_serials(host: str = "127.0.0.1") -> List[str]:
+    """自動找模擬器時要試的位址：BlueStacks／常見埠＋雷電每一台（127.0.0.2:埠）。"""
+    out = [f"{host}:{port}" for port in _emulator_ports()]
+    try:
+        import ldplayer
+        out += [i.serial for i in ldplayer.instances()]
+    except Exception:  # noqa: BLE001
+        pass
+    return list(dict.fromkeys(out))
+
+
 def alive_emulators(adb_path: str, host: str = "127.0.0.1") -> List[str]:
-    """目前開著 ADB、連得上的模擬器位址（BlueStacks 多開時每個實例一個）。"""
-    return [f"{host}:{port}" for port in _emulator_ports() if _try_connect(adb_path, f"{host}:{port}")]
+    """目前開著 ADB、連得上的模擬器位址（BlueStacks／雷電多開時每個實例一個）。"""
+    return [s for s in emulator_serials(host) if _try_connect(adb_path, s)]
 
 
 def scale_region(region: V.Region, sx: float, sy: float) -> V.Region:
@@ -569,5 +586,5 @@ __all__ = [
     "AdbError", "AdbGrabber", "AdbController", "EmulatorAdbController", "locate_board",
     "find_adb", "list_devices", "pick_device", "screen_size",
     "is_network_serial", "ensure_connected", "decode_raw_screencap",
-    "resolve_network_serial", "scale_region", "alive_emulators",
+    "resolve_network_serial", "scale_region", "alive_emulators", "emulator_serials",
 ]

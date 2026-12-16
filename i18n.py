@@ -107,8 +107,9 @@ EN: Dict[str, str] = {
     "背景滑動要先在模擬器設定開 ADB；鍵盤要模擬器有設按鍵對應":
         "Background swipe needs ADB enabled in the emulator; keyboard needs key mapping in the emulator",
     "模擬器 adb 位址": "Emulator adb address",
-    "BlueStacks 設定→進階→ADB 那裡寫的，例如 127.0.0.1:5565":
-        "Shown in BlueStacks Settings → Advanced → ADB, e.g. 127.0.0.1:5565",
+    "BlueStacks 設定→進階→ADB 那裡寫的，例如 127.0.0.1:5565；雷電是 127.0.0.2:5555":
+        "Shown in BlueStacks Settings → Advanced → ADB, e.g. 127.0.0.1:5565; LDPlayer is 127.0.0.2:5555",
+    "開啟 ADB（BlueStacks／雷電）": "Turn on ADB (BlueStacks/LDPlayer)",
     "透過 adb 在模擬器裡滑動（不會動到你的滑鼠）": "swipe inside the emulator through adb (your mouse is not touched)",
     "抓不到模擬器畫面（adb {serial}）：{err}": "Couldn't capture the emulator screen (adb {serial}): {err}",
     "還沒抓到盤面畫面，等一下再試": "The board hasn't been captured yet — try again in a moment",
