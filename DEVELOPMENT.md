@@ -401,7 +401,7 @@ python debug_grid.py 你的截圖.png 56 56 450 452   # 指定範圍
 | `tools/build_exe.ps1` | 打包免安裝 exe：中文版 `水果2048輔助器.exe`＋英文版 `Fruit2048Assistant.exe`（`-Lang zh/en/all`） |
 | `config.json` | 你的設定（校準範圍等），自動產生 |
 | `templates.json` | 學過的水果外觀，自動產生 |
-| `updater.py` | 「詳細」裡的「檢查更新」（git clone／Download ZIP／exe 自動判斷，下載安裝後重開；exe 版跟最新 Release，`templates.json` 已存在絕不覆蓋；**新版開起來（`cleanup_old`）就刪掉舊版**：`*.exe.old`＋`backup\update_*\`（沒做完的有 `INCOMPLETE` 標記、保留），新版已經沒有的舊檔靠 `backup\installed_files.txt` 清單找出來先搬進備份）；**五個遊戲輔助器共用同一份**，正本在 Stephen-Curry-Assistant，改了要同步。**發 Release**：VERSION 要先升、tag 用 `v<VERSION>`、zip 名稱結尾 `_Chinese.zip`／`_English.zip`；說明要有「### 這版更新」「### What's new」兩段條列（面板會照介面語言取來顯示），上面的下載清單不要用「- 」條列（舊版 exe 的解析會把它當成更新內容）；測試 `test_updater.py` |
+| `updater.py` | 「詳細」裡的「檢查更新」（git clone／Download ZIP／exe 自動判斷，下載安裝後重開；exe 版跟最新 Release，`templates.json` 已存在絕不覆蓋；**新版開起來（`cleanup_old`）就刪掉舊版**：`*.exe.old`＋`backup\update_*\`（沒做完的有 `INCOMPLETE` 標記、保留），新版已經沒有的舊檔靠 `backup\installed_files.txt` 清單找出來先搬進備份）；**五個遊戲輔助器共用同一份**，正本在 Merry-Merge-Assistant，改了要同步。**發 Release**：VERSION 要先升、tag 用 `v<VERSION>`、zip 名稱結尾 `_Chinese.zip`／`_English.zip`；說明要有「### 這版更新」「### What's new」兩段條列（面板會照介面語言取來顯示），上面的下載清單不要用「- 」條列（舊版 exe 的解析會把它當成更新內容）；測試 `test_updater.py` |
 | `test_*.py` | 驗證用，`python test_solver.py` 等八支（`test_i18n.py` 檢查每句介面文字都有英文、佔位變數對得上） |
 | `testdata/board.png` | 測試用的真實盤面截圖，多支測試都吃這張 |
 | `testdata/board_small.png` | 小視窗（盤面 345px）真實截圖，測「同一顆水果換位置差 1px」 |
@@ -651,7 +651,7 @@ grabber 建構抽成 `Engine._build_grabber()`，只在 `__init__` 跟明確呼�
   Release 檔名用英文：GitHub 會把非 ASCII 的附件檔名改掉。
 
 ## 雷電模擬器（LDPlayer）支援（2026-12-17，v1.4.0）
-使用者裝了雷電 14 要用，五個輔助器一起加。**共用檔（五份一模一樣，正本在 Stephen-Curry-Assistant，改了要同步＋各跑 `test_emulators`）**：
+使用者裝了雷電 14 要用，五個輔助器一起加。**共用檔（五份一模一樣，正本在 Merry-Merge-Assistant，改了要同步＋各跑 `test_emulators`）**：
 `ldplayer.py`（找安裝、列多開、讀／改 ADB 開關、關／開模擬器）、`emulators.py`（BlueStacks＋雷電合在一起給面板用）、`bluestacks.py`、`test_emulators.py`。
 
 12/16 在雷電 14.0.36（Android 14、1600×900、DPI 240）實測到的：
